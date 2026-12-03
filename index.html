@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тяжіння та балістика</title><link rel="stylesheet" href="styles/main.css">
+<script defer src="src/utils/physics.js"></script><script defer src="src/components/scene.js"></script><script defer src="src/components/ar.js"></script><script defer src="src/app.js"></script>
+</head>
+<body>
+<main class="app">
+<section class="stage" aria-label="Візуалізація руху">
+<canvas id="scene" aria-label="Гармата, ядро та траєкторія руху"></canvas>
+<div class="top"><h1>Тяжіння та балістика</h1><button id="ar" class="small" type="button" title="Доповнена реальність">AR</button></div>
+<div class="legend"><span><i class="dash"></i>Розрахункова</span><span><i class="solid"></i>Пройдена</span></div>
+<div id="notice" role="status" hidden></div>
+</section>
+<section class="panel" aria-label="Керування симуляцією">
+<div class="controls">
+<label class="control"><span>Кут <output id="angleOut">45°</output></span><input id="angle" type="range" min="5" max="85" step="1" value="45"></label>
+<label class="control"><span>Початкова швидкість <output id="speedOut">18 м/с</output></span><input id="speed" type="range" min="5" max="30" step="0.5" value="18"></label>
+<label class="control"><span>Прискорення тяжіння <output id="gravityOut">9,81 м/с²</output></span><input id="gravity" type="range" min="1" max="25" step="0.01" value="9.81"></label>
+<div class="presets" aria-label="Небесні тіла"><button type="button" data-g="9.81" aria-pressed="true">Земля</button><button type="button" data-g="1.62" aria-pressed="false">Місяць</button><button type="button" data-g="3.71" aria-pressed="false">Марс</button></div>
+</div>
+<div class="actions"><button type="button" id="fire" class="primary">▶ Постріл</button><button type="button" id="pause" disabled>Ⅱ Пауза</button><button type="button" id="reset">↺ Скинути</button></div>
+<div class="metrics" aria-label="Результати розрахунку">
+<div><span>Дальність</span><strong id="range">—</strong></div><div><span>Макс. висота</span><strong id="height">—</strong></div><div><span>Час польоту</span><strong id="duration">—</strong></div><div><span>Час руху</span><strong id="elapsed">0,00 с</strong></div>
+</div>
+<details class="formula"><summary>Розрахунок</summary><div id="equations"></div></details>
+</section>
+</main>
+</body></html>
